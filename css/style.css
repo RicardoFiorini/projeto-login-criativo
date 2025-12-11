@@ -1,0 +1,340 @@
+/* Variáveis CSS para cores e transições (melhor organização) */
+:root {
+    --primary-color: #0d6efd; /* Bootstrap primary blue */
+    --secondary-color: #6c757d; /* Bootstrap secondary gray */
+    --success-color: #198754; /* Bootstrap success green */
+    --info-color: #0dcaf0; /* Bootstrap info cyan */
+    --text-dark: #212529;
+    --text-light: #f8f9fa;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --shadow-light: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --transition-speed: 0.3s ease-in-out;
+}
+
+/* Base body styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #e9ecef; /* Um fundo sutil para a página toda */
+    height: 100vh;
+    margin: 0;
+    display: flex; /* Para garantir que o wrapper ocupe a altura total */
+}
+
+.main-wrapper {
+    height: 100vh;
+}
+
+/* Lado do Formulário (Esquerda) - Com fundo animado */
+.auth-form-side {
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    position: relative;
+    overflow: hidden; /* Garante que o gradiente animado não transborde */
+}
+
+/* Gradiente animado de fundo */
+.animated-gradient-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #8A2387, #E94057, #F27121);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    opacity: 0.6; /* Deixar o gradiente um pouco transparente */
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Efeito de Vidro (Glassmorphism) para o Card de Autenticação */
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-light);
+    animation: fadeInScale 0.8s ease-out forwards; /* Animação na entrada */
+}
+
+/* Animação para o card ao carregar */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Texto com Gradiente (para o título principal) */
+.gradient-text {
+    color: white;
+}
+
+/* Estilo das Abas (Login/Cadastro) */
+.auth-tabs .nav-link {
+    color: var(--text-light); /* Cor do texto claro */
+    font-weight: 500;
+    position: relative;
+    transition: all var(--transition-speed);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.auth-tabs .nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-color); /* Fundo primário */
+    transform: translateX(-100%);
+    transition: transform var(--transition-speed);
+    z-index: -1;
+}
+
+.auth-tabs .nav-link.active::before {
+    transform: translateX(0%);
+    background: var(--primary-color); /* Fundo para aba ativa */
+}
+
+.auth-tabs .nav-link.active {
+    color: var(--text-light); /* Texto branco na aba ativa */
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+.auth-tabs .nav-link:hover:not(.active) {
+    color: var(--primary-color); /* Mudar cor do texto no hover */
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Animação de entrada e foco dos Inputs */
+.form-floating .form-control {
+    background: rgba(255, 255, 255, 0.1); /* Fundo semi-transparente */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-dark); /* Texto escuro */
+    transition: all var(--transition-speed);
+}
+
+.form-floating .form-control:focus {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: var(--info-color); /* Foco com cor info */
+    box-shadow: 0 0 0 0.25rem rgba(13, 202, 240, 0.25);
+    transform: scale(1.01);
+}
+
+.form-floating > label {
+    color: var(--text-dark); /* Label do formulário */
+}
+
+/* Botões Animados */
+.animated-button {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all var(--transition-speed);
+}
+
+.animated-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all var(--transition-speed);
+    z-index: -1;
+}
+
+.animated-button:hover::before {
+    left: 0;
+}
+
+.animated-button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.animated-button-outline {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: all var(--transition-speed);
+    border-color: var(--text-light); /* Borda clara */
+    color: var(--text-light);
+}
+
+.animated-button-outline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--text-light); /* Preenche com branco no hover */
+    transition: all var(--transition-speed);
+    z-index: -1;
+}
+
+.animated-button-outline:hover::before {
+    left: 0;
+}
+
+.animated-button-outline:hover {
+    color: var(--primary-color); /* Texto primário no hover */
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Efeitos de Hover para links */
+.hover-scale {
+    display: inline-block;
+    transition: transform var(--transition-speed);
+}
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+.hover-grow {
+    transition: transform var(--transition-speed);
+}
+.hover-grow:hover {
+    transform: scale(1.1);
+}
+
+/* Lado da Imagem (Direita) - Com Parallax e Overlay */
+.auth-image-side {
+    background-color: #343a40; /* Fundo escuro de fallback */
+    min-height: 100vh;
+}
+
+.parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 110%; /* Para permitir o efeito parallax */
+    background-size: cover;
+    background-position: center;
+    transform: translateZ(0); /* Força aceleração de hardware */
+    transition: transform 0.1s linear; /* Suaviza o movimento no scroll */
+    z-index: 0; /* Abaixo do overlay */
+}
+
+.image-overlay {
+    background: rgba(0, 0, 0, 0.5); /* Overlay escuro mais forte */
+}
+
+/* Animações para o conteúdo da imagem (entrada) */
+.animate-fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 0.5s; /* Atraso na animação */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação para o ícone SVG */
+.animated-icon {
+    width: 100px;
+    height: 100px;
+    color: var(--info-color); /* Cor do ícone */
+    animation: bounceIn 1s ease-out forwards;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.1); opacity: 0; }
+    60% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* Efeito de digitação para o H1 */
+.animate-typewriter {
+    overflow: hidden; /* Garante que o texto não apareça antes de ser "digitado" */
+    white-space: nowrap; /* Impede quebra de linha */
+    border-right: 2px solid transparent; /* Cursor piscante */
+    animation: typing 3s steps(30, end) forwards, blink-caret 0.75s step-end infinite;
+    animation-delay: 1.5s; /* Atraso para começar depois do icon */
+    width: 0; /* Começa com largura zero */
+    max-width: 100%;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: white; }
+}
+
+/* Animação de escala para o parágrafo */
+.animate-scale {
+    opacity: 0;
+    transform: scale(0.8);
+    animation: scaleIn 0.8s ease-out forwards;
+    animation-delay: 3s; /* Atraso para aparecer depois do H1 */
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Estilo para botões de login social */
+.btn-social {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.25rem;
+    transition: all var(--transition-speed);
+}
+.btn-social:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Media Queries para Responsividade */
+@media (max-width: 991.98px) {
+    .auth-form-side {
+        height: 100vh; /* Em telas menores, o formulário ocupa a tela toda */
+    }
+    .auth-card {
+        margin: auto; /* Centraliza o card */
+    }
+}
